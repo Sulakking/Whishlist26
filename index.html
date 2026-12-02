@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Liste de Noël 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap">
+<style>
+  /* Bandeau bleu, puis toutes les cartes sur une seule page. */
+  :root {
+    --bleu: #2502d0;
+    --bleu-survol: #1b019c;
+    --fond: #f2f4f6;
+    --carte: #ffffff;
+    --encre: #0d0b1f;
+    --encre-douce: #5a5d70;
+    --trait: #dfe2ea;
+    --coeur: #df5252;
+    --police: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --corps: 0.875rem;
+    --titre-carte: 1rem;
+    --marge: clamp(16px, 2.7vw, 32px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--fond);
+    color: var(--encre);
+    font-family: var(--police);
+    font-size: var(--corps);
+    line-height: 1.45;
+  }
+
+  .cadre {
+    max-width: 1190px;
+    margin-inline: auto;
+    padding-inline: var(--marge);
+  }
+
+  /* Bandeau */
+  .entete {
+    background: var(--bleu);
+    color: #fff;
+    padding-block: clamp(20px, 3vw, 28px);
+  }
+
+  .titre {
+    margin: 0;
+    font-size: clamp(1.75rem, 4.2vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .titre strong { font-weight: 900; }
+
+  /* Contenu */
+  main { padding-block: clamp(20px, 3vw, 32px) 48px; }
+
+  .grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
+    gap: 20px 30px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .case { container-type: inline-size; }
+
+  /* Carte produit : visuel en haut sur mobile, à gauche dès que la place le permet. */
+  .carte {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--carte);
+  }
+
+  .visuel {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    background: var(--carte);
+  }
+
+  .visuel img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 20px;
+  }
+
+  .visuel img.plein {
+    object-fit: cover;
+    padding: 0;
+  }
+
+  .visuel.sans-image {
+    display: grid;
+    place-items: center;
+    background: var(--trait);
+    color: var(--encre-douce);
+    text-decoration: none;
+  }
+
+  .visuel.sans-image img { display: none; }
+  .visuel.sans-image::after { content: "Visuel indisponible"; }
+
+  .contenu {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+    padding: 20px 16px 16px;
+  }
+
+  .texte { flex: 1; }
+
+  .carte-titre {
+    margin: 0;
+    font-size: var(--titre-carte);
+    font-weight: 700;
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+
+  .carte-description {
+    margin: 8px 0 0;
+    color: var(--encre-douce);
+  }
+
+  .envie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .coeurs { display: inline-flex; }
+  .coeurs svg { width: 24px; height: 24px; }
+  .coeurs svg + svg { margin-left: -2px; }
+  .coeurs path {
+    fill: none;
+    stroke: var(--coeur);
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+  }
+  .coeurs .plein path { fill: var(--coeur); }
+
+  .offert {
+    color: var(--coeur);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+  }
+
+  .prix {
+    color: var(--bleu);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .bouton {
+    display: block;
+    padding: 14px 20px;
+    border-radius: 4px;
+    background: var(--bleu);
+    color: #fff;
+    font-size: var(--titre-carte);
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+  }
+
+  .bouton:hover { background: var(--bleu-survol); }
+
+  @container (min-width: 440px) {
+    .carte { flex-direction: row; }
+    .visuel { flex: 0 0 50%; align-self: stretch; }
+    .contenu { padding-top: 24px; }
+  }
+
+  .pied {
+    padding-block: 0 40px;
+    color: var(--encre-douce);
+  }
+
+  .pied p { margin: 0; }
+
+  :focus-visible {
+    outline: 3px solid var(--coeur);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bouton { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="entete">
+  <div class="cadre">
+    <h1 class="titre">Liste de Noël <strong>2026</strong></h1>
+  </div>
+</header>
+
+<main class="cadre" id="contenu"></main>
+
+<footer class="pied">
+  <div class="cadre"><p id="maj"></p></div>
+</footer>
+
+<script>
+  /*
+    Pour ajouter un cadeau : copier un bloc dans PRODUITS et changer les valeurs.
+    coeurs    : de 0 à 3 (3 = on le veut vraiment)
+    offert    : true quand le cadeau a déjà été offert (remplace les cœurs)
+    cadrage   : "plein" si la photo doit remplir le carré, sinon rien
+  */
+  const MISE_A_JOUR = "2 décembre 2026";
+
+  const PRODUITS = [
+    {
+      titre: "Pokémon Pokopia",
+      description: "Simulation de vie cosy sur Switch 2 : un Métamorph bâtit un paradis pour les Pokémon.",
+      prix: 58.95,
+      coeurs: 0,
+      image: "https://m.media-amazon.com/images/I/817GxP7W2cL._AC_SL800_.jpg",
+      lien: "https://www.amazon.fr/dp/B0G26LLKNH",
+      boutique: "Amazon.fr"
+    },
+    {
+      titre: "Sneakers L003 Neo Shot blanc et anthracite",
+      description: "Running revisitée en ripstop léger, semelle oversize et crocodiles signature.",
+      prix: 130,
+      coeurs: 0,
+      image: "https://image1.lacoste.com/dw/image/v2/AAQM_PRD/on/demandware.static/Sites-FR-Site/Sites-master/fr/dw4b9d3ea4/52SMA0182_2A7_01.jpg?imwidth=800",
+      cadrage: "plein",
+      lien: "https://www.lacoste.com/fr/lacoste/homme/chaussures/sneakers/52SMA0182.html?color=2A7",
+      boutique: "Lacoste"
+    },
+    {
+      titre: "Sneakers L003 Neo Shot gris clair",
+      description: "Runner à tige multi-panneaux ton sur ton et semelle sculptée oversize.",
+      prix: 130,
+      coeurs: 0,
+      image: "https://image1.lacoste.com/dw/image/v2/AAQM_PRD/on/demandware.static/Sites-FR-Site/Sites-master/fr/dw68fadf4b/49SMA0006_65T_01.jpg?imwidth=800",
+      cadrage: "plein",
+      lien: "https://www.lacoste.com/fr/lacoste/homme/chaussures/sneakers/49SMA0006.html?color=65T",
+      boutique: "Lacoste"
+    },
+    {
+      titre: "Pochette ordinateur 14 pouces",
+      description: "Housse ultra fine en cuir PU pour MacBook et portables 14 pouces.",
+      prix: 9.79,
+      coeurs: 0,
+      image: "https://ae-pic-a1.aliexpress-media.com/kf/S3b6197e34ee248f0ad59182b8cb33d6ex.jpg_960x960q75.jpg",
+      cadrage: "plein",
+      lien: "https://fr.aliexpress.com/item/1005005170612235.html",
+      boutique: "AliExpress"
+    },
+    {
+      titre: "T-shirt running manches longues Kiprun Run 500",
+      description: "Noir, sans couture, respirant, pour courir entre 10 et 20 °C.",
+      prix: 24.99,
+      coeurs: 0,
+      image: "https://contents.mediadecathlon.com/p2906552/k$185fd7fcff66ba4a4d8d88723d30db9a/picture.jpg?format=auto&f=800x800",
+      cadrage: "plein",
+      lien: "https://www.decathlon.fr/p/t-shirt-manches-longues-running-sans-couture-homme-kiprun-run-500-noir/357811/c382c43m8911504",
+      boutique: "Decathlon"
+    },
+    {
+      titre: "While She Sleeps, So What?",
+      description: "Double vinyle moitié rouge, moitié blanc, réédition.",
+      prix: 39.99,
+      coeurs: 0,
+      image: "https://images-2.cdn.hhv.de/items/images/generated/1000x1000/01033/1033454/1-while-she-sleeps-so-what-half-red-half-white-vinyl-edition.webp",
+      lien: "https://www.hhv.de/en/records/item/while-she-sleeps-so-what-half-red-half-white-vinyl-edition-1033454",
+      boutique: "HHV"
+    },
+    {
+      titre: "The Amity Affliction, House of Cards",
+      description: "Album en vinyle coloré.",
+      prix: 41.09,
+      coeurs: 0,
+      image: "https://static.fnac-static.com/multimedia/Images/FR/NR/c4/e2/2f/19915460/1507-1/tsp20260209162601/House-Of-Cards-Vinyle-Colore.jpg",
+      lien: "https://www.fnac.com/a22629061/Amity-Affliction-House-Of-Cards-Vinyle-Colore-Vinyle-album",
+      boutique: "Fnac"
+    },
+    {
+      titre: "Erra, Silence Outlives the Earth",
+      description: "Album en vinyle.",
+      prix: 37.2,
+      coeurs: 0,
+      image: "https://m.media-amazon.com/images/I/71h2-N0kfUL._SL800_.jpg",
+      lien: "https://www.amazon.fr/dp/B0GH4NVXWV",
+      boutique: "Amazon.fr"
+    },
+    {
+      titre: "Sum 41, All Killer No Filler",
+      description: "Édition 25e anniversaire, double vinyle gris.",
+      prix: 39.99,
+      coeurs: 0,
+      image: "https://static.fnac-static.com/multimedia/Images/FR/NR/91/5b/38/20470673/1507-1/tsp20260624162119/All-Killer-No-Filler-25th-Anniversary-Vinyle-Gris.jpg",
+      lien: "https://www.fnac.com/a23245421/Sum-41-All-Killer-No-Filler-25th-Anniversary-Vinyle-Gris-Vinyle-album",
+      boutique: "Fnac"
+    },
+    {
+      titre: "Sum 41, Diamonds Of The Night, Volume 1",
+      description: "Édition limitée Fnac, vinyle blanc translucide à éclaboussures, en précommande pour le 19 mars 2027.",
+      prix: 28.99,
+      coeurs: 0,
+      image: "https://static.fnac-static.com/multimedia/Images/FR/NR/35/c3/42/21152565/1507-1/tsp20261125143242/Diamonds-Of-The-Night-Volume-1-Edition-Limitee-Exclusivite-Fnac-Vinyle-Blanc-Translucide-avec-splatters-noirs-et-rouges.jpg",
+      lien: "https://www.fnac.com/a23948784/Sum-41-Diamonds-Of-The-Night-Volume-1-Edition-Limitee-Exclusivite-Fnac-Vinyle-Blanc-Translucide-avec-splatters-noirs-et-rouges-Vinyle-album",
+      boutique: "Fnac"
+    },
+    {
+      titre: "Chaussettes en cachemire Autograph",
+      description: "100 % cachemire, modèle court noir, lavable en machine.",
+      prix: 39,
+      coeurs: 0,
+      image: "https://assets.digitalcontent.marksandspencer.app/image/upload/w_800,q_auto,f_auto/SD_02_T60_5650A_Y0_X_EC_90",
+      cadrage: "plein",
+      lien: "https://www.marksandspencer.com/ie/pure-cashmere-socks/p/clp60122223?color=BLACK",
+      boutique: "Marks & Spencer"
+    },
+    {
+      titre: "Ceinture Cassandre extra fine Saint Laurent",
+      description: "Cuir lisse noir, modèle extra fin.",
+      prix: 325,
+      coeurs: 0,
+      image: "https://saint-laurent.dam.kering.com/m/587cd69d867c69e8/Large-7884261HZ0W1000_A.jpg",
+      cadrage: "plein",
+      lien: "https://www.ysl.com/fr-fr/pr/cassandre-extra-fine-ceinture-en-cuir-lisse-7884261HZ0W1000.html",
+      boutique: "Saint Laurent"
+    },
+    {
+      titre: "Ceinture effet crocodile Lauren Ralph Lauren",
+      description: "Cuir noir à effet peau de crocodile, boucle dorée.",
+      prix: 115,
+      coeurs: 0,
+      image: "https://cdn-images.farfetch-contents.com/40/56/21/05/40562105_98976471_1000.jpg",
+      lien: "https://www.farfetch.com/fr/shopping/women/lauren-ralph-lauren-ceinture-en-cuir-a-effet-peau-de-crocodile-item-40562105.aspx",
+      boutique: "Farfetch"
+    },
+    {
+      titre: "HomePod blanc",
+      description: "Enceinte connectée Apple : son haute-fidélité, audio spatial et Siri.",
+      prix: 399,
+      coeurs: 0,
+      image: "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/homepod-select-white-202610?wid=800&hei=800&fmt=jpeg&qlt=90",
+      lien: "https://www.apple.com/fr/shop/buy-homepod/homepod/homepod-blanc",
+      boutique: "Apple"
+    },
+    {
+      titre: "Ampoules Philips Hue White & Color Ambiance",
+      description: "Pack de 2 ampoules connectées E27, blanc et couleurs, 1100 lumens.",
+      prix: 95.99,
+      coeurs: 0,
+      image: "https://boulanger.scene7.com/is/image/Boulanger/8720169365735_h_f_l_0?wid=800&hei=800",
+      lien: "https://www.boulanger.com/ref/1228818",
+      boutique: "Boulanger"
+    },
+    {
+      titre: "Set de 5 couteaux Sabatier Trompette",
+      description: "Cinq couteaux de cuisine en inox, gamme Asean.",
+      prix: 64.99,
+      coeurs: 0,
+      image: "https://static.galerieslafayette.com/cdn-cgi/image/width=800,height=800,quality=85,format=auto,fit=pad,background=white/SOURCE/3101bf14d6a04bd38b434edeb3f3d1d4",
+      lien: "https://www.galerieslafayette.com/p/asean-set+5+couteaux+de+cuisine-sabatier+trompette/2013170522782/3067",
+      boutique: "Galeries Lafayette"
+    },
+    {
+      titre: "Lot de 3 poêles inox Beka Evolution",
+      description: "20, 24 et 28 cm, inox sans revêtement, livrées avec une poignée.",
+      prix: 149.9,
+      coeurs: 0,
+      image: "https://cdn.cuisinstore.com/image/29035-jpg-800x800",
+      lien: "https://www.cuisinstore.com/beka-lot-3-poeles-inox-20-24-et-28-cm-1-poignee-evolution-beka-prd9440.html",
+      boutique: "Cuisin'Store"
+    },
+    {
+      titre: "Tapis d'Orient Azad beige",
+      description: "160 x 230 cm, motifs orientaux de la collection Marrakesh.",
+      prix: 99.9,
+      coeurs: 0,
+      image: "https://media.adeo.com/mkp/3cf9d54d0b5697f9e4f7d3fddcebc458/media.jpg?width=800",
+      lien: "https://www.leroymerlin.fr/produits/tapis-orient-azad-beige-160-x-230-cm-83511836.html",
+      boutique: "Leroy Merlin"
+    },
+    {
+      titre: "Moulin à poivre Peugeot Paris vert forêt",
+      description: "18 cm, bois laqué, fabriqué en France.",
+      prix: 35.5,
+      coeurs: 0,
+      image: "https://fr.peugeot-saveurs.com/media/catalog/product/4/2/42646.png",
+      lien: "https://fr.peugeot-saveurs.com/fr/paris-rama-moulin-a-poivre-manuel-en-bois-laque-vert-foret-18-cm.html",
+      boutique: "Peugeot Saveurs"
+    },
+    {
+      titre: "Bloc range-couteaux Relaxdays",
+      description: "Noir mat, intérieur brosse amovible, jusqu'à 8 couteaux.",
+      prix: 23.99,
+      coeurs: 0,
+      image: "https://m.media-amazon.com/images/I/61EvE8jd-zL._AC_SL800_.jpg",
+      lien: "https://www.amazon.fr/dp/B082WBLGH1",
+      boutique: "Amazon.fr"
+    },
+    {
+      titre: "Ciseaux Fiskars Classic",
+      description: "Universels 21 cm, lames inox, pour droitier, fabriqués en Finlande.",
+      prix: 18.99,
+      coeurs: 0,
+      image: "https://m.media-amazon.com/images/I/51NaM2Vs7xL._AC_SL800_.jpg",
+      lien: "https://www.amazon.fr/dp/B0FDQ55ZLZ",
+      boutique: "Amazon.fr"
+    }
+  ];
+
+  const COEUR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 13a4.7 4.7 0 0 1 0-6.7 4.8 4.8 0 0 1 6.7 0l.7.7.7-.7a4.8 4.8 0 0 1 6.7 0 4.7 4.7 0 0 1 0 6.7Z"/></svg>';
+  const euros = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
+
+  const el = (balise, classe, texte) => {
+    const noeud = document.createElement(balise);
+    if (classe) noeud.className = classe;
+    if (texte != null) noeud.textContent = texte;
+    return noeud;
+  };
+
+  function carte(p) {
+    const boite = el("li", "case");
+    const article = el("article", "carte");
+
+    const visuel = el("a", "visuel");
+    visuel.href = p.lien;
+    visuel.target = "_blank";
+    visuel.rel = "noopener";
+    visuel.tabIndex = -1;
+    visuel.setAttribute("aria-hidden", "true");
+    if (p.image) {
+      const img = el("img", p.cadrage === "plein" ? "plein" : "");
+      img.alt = "";
+      img.loading = "lazy";
+      img.referrerPolicy = "no-referrer";
+      img.addEventListener("error", () => visuel.classList.add("sans-image"));
+      img.src = p.image;
+      visuel.append(img);
+    } else {
+      visuel.classList.add("sans-image");
+    }
+
+    const contenu = el("div", "contenu");
+    const texte = el("div", "texte");
+    texte.append(el("h3", "carte-titre", p.titre));
+    if (p.description) texte.append(el("p", "carte-description", p.description));
+
+    const envie = el("div", "envie");
+    if (p.offert) {
+      envie.append(el("span", "offert", "Offert"));
+    } else {
+      const n = Math.min(3, Math.max(0, p.coeurs || 0));
+      const coeurs = el("span", "coeurs");
+      coeurs.setAttribute("role", "img");
+      coeurs.setAttribute("aria-label", "Envie : " + n + " sur 3");
+      coeurs.innerHTML = COEUR.repeat(3);
+      [...coeurs.children].forEach((svg, i) => { if (i < n) svg.classList.add("plein"); });
+      envie.append(coeurs);
+    }
+    envie.append(el("span", "prix", p.prix != null ? euros.format(p.prix) : ""));
+
+    const bouton = el("a", "bouton", "Voir sur " + p.boutique);
+    bouton.href = p.lien;
+    bouton.target = "_blank";
+    bouton.rel = "noopener";
+
+    contenu.append(texte, envie, bouton);
+    article.append(visuel, contenu);
+    boite.append(article);
+    return boite;
+  }
+
+  function afficher() {
+    // Les plus voulus d'abord ; à égalité, l'ordre de la liste est conservé.
+    const tries = [...PRODUITS].sort((a, b) => (b.coeurs || 0) - (a.coeurs || 0));
+    const grille = el("ul", "grille");
+    grille.append(...tries.map(carte));
+    document.getElementById("contenu").replaceChildren(grille);
+  }
+
+  document.getElementById("maj").textContent = "Mise à jour le " + MISE_A_JOUR + ".";
+  afficher();
+</script>
+</body>
+</html>
