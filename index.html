@@ -19,6 +19,7 @@
     --encre-douce: #5a5d70;
     --trait: #dfe2ea;
     --coeur: #df5252;
+    --promo: #c8372f;
     --police: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
     --corps: 0.875rem;
     --titre-carte: 1rem;
@@ -77,6 +78,7 @@
 
   /* Carte produit : visuel en haut sur mobile, à gauche dès que la place le permet. */
   .carte {
+    position: relative;
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -89,6 +91,7 @@
     position: relative;
     display: block;
     aspect-ratio: 1;
+    overflow: hidden;
     background: var(--carte);
   }
 
@@ -117,6 +120,19 @@
   .visuel.sans-image img { display: none; }
   .visuel.sans-image::after { content: "Visuel indisponible"; }
 
+  .promo {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 1;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--promo);
+    color: #fff;
+    font-weight: 600;
+    pointer-events: none;
+  }
+
   .contenu {
     display: flex;
     flex: 1;
@@ -143,9 +159,22 @@
 
   .envie {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
     gap: 12px;
+  }
+
+  .tarif {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  .ancien-prix {
+    color: var(--encre-douce);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 
   .coeurs { display: inline-flex; }
@@ -233,26 +262,29 @@
   /*
     Pour ajouter un cadeau : copier un bloc dans PRODUITS et changer les valeurs.
     coeurs    : de 0 à 3 (3 = on le veut vraiment)
+    ancienPrix: prix avant remise ; sa présence affiche l'étiquette « Promo »
     offert    : true quand le cadeau a déjà été offert (remplace les cœurs)
     cadrage   : "plein" si la photo doit remplir le carré, sinon rien
+    ancrage   : point de la photo à garder visible quand elle est recadrée (ex. "50% 100%" = le bas)
+    decalage  : déplacement de la photo dans le carré (ex. "0 -37.5%" = remontée)
   */
-  const MISE_A_JOUR = "2 décembre 2026";
+  const MISE_A_JOUR = "6 décembre 2026";
 
   const PRODUITS = [
     {
       titre: "Pokémon Pokopia",
       description: "Simulation de vie cosy sur Switch 2 : un Métamorph bâtit un paradis pour les Pokémon.",
       prix: 58.95,
-      coeurs: 0,
+      coeurs: 2,
       image: "https://m.media-amazon.com/images/I/817GxP7W2cL._AC_SL800_.jpg",
       lien: "https://www.amazon.fr/dp/B0G26LLKNH",
       boutique: "Amazon.fr"
     },
     {
       titre: "Sneakers L003 Neo Shot blanc et anthracite",
-      description: "Running revisitée en ripstop léger, semelle oversize et crocodiles signature.",
+      description: "Running revisitée en ripstop léger, semelle oversize et crocodiles signature. Pointure 39,5.",
       prix: 130,
-      coeurs: 0,
+      coeurs: 3,
       image: "https://image1.lacoste.com/dw/image/v2/AAQM_PRD/on/demandware.static/Sites-FR-Site/Sites-master/fr/dw4b9d3ea4/52SMA0182_2A7_01.jpg?imwidth=800",
       cadrage: "plein",
       lien: "https://www.lacoste.com/fr/lacoste/homme/chaussures/sneakers/52SMA0182.html?color=2A7",
@@ -260,19 +292,40 @@
     },
     {
       titre: "Sneakers L003 Neo Shot gris clair",
-      description: "Runner à tige multi-panneaux ton sur ton et semelle sculptée oversize.",
+      description: "Runner à tige multi-panneaux ton sur ton et semelle sculptée oversize. Pointure 39,5.",
       prix: 130,
-      coeurs: 0,
+      coeurs: 1,
       image: "https://image1.lacoste.com/dw/image/v2/AAQM_PRD/on/demandware.static/Sites-FR-Site/Sites-master/fr/dw68fadf4b/49SMA0006_65T_01.jpg?imwidth=800",
       cadrage: "plein",
       lien: "https://www.lacoste.com/fr/lacoste/homme/chaussures/sneakers/49SMA0006.html?color=65T",
       boutique: "Lacoste"
     },
     {
+      titre: "Derbies Kleman Officier noir",
+      description: "Cuir noir lisse, semelle crantée, fabriqués en France. Pointure 39.",
+      prix: 180,
+      coeurs: 3,
+      image: "https://kleman-france.com/cdn/shop/files/OFFICIER_LL09102_07.jpg?width=800",
+      cadrage: "plein",
+      lien: "https://kleman-france.com/products/officier-noir?variant=56456844771659",
+      boutique: "Kleman"
+    },
+    {
+      titre: "Derbies Rudy's Dixon noir",
+      description: "Derby homme à plateau en cuir noir, semelle crantée en gomme. Pointure 40.",
+      prix: 89,
+      ancienPrix: 109,
+      coeurs: 2,
+      image: "https://www.rudys.paris/cdn/shop/files/Rudy_s_Dixon_noir_lateral_solo.webp?width=800",
+      cadrage: "plein",
+      lien: "https://www.rudys.paris/products/dixon_noir?variant=58998164488517",
+      boutique: "Rudy's Paris"
+    },
+    {
       titre: "Pochette ordinateur 14 pouces",
       description: "Housse ultra fine en cuir PU pour MacBook et portables 14 pouces.",
       prix: 9.79,
-      coeurs: 0,
+      coeurs: 1,
       image: "https://ae-pic-a1.aliexpress-media.com/kf/S3b6197e34ee248f0ad59182b8cb33d6ex.jpg_960x960q75.jpg",
       cadrage: "plein",
       lien: "https://fr.aliexpress.com/item/1005005170612235.html",
@@ -282,7 +335,7 @@
       titre: "T-shirt running manches longues Kiprun Run 500",
       description: "Noir, sans couture, respirant, pour courir entre 10 et 20 °C.",
       prix: 24.99,
-      coeurs: 0,
+      coeurs: 1,
       image: "https://contents.mediadecathlon.com/p2906552/k$185fd7fcff66ba4a4d8d88723d30db9a/picture.jpg?format=auto&f=800x800",
       cadrage: "plein",
       lien: "https://www.decathlon.fr/p/t-shirt-manches-longues-running-sans-couture-homme-kiprun-run-500-noir/357811/c382c43m8911504",
@@ -292,7 +345,7 @@
       titre: "While She Sleeps, So What?",
       description: "Double vinyle moitié rouge, moitié blanc, réédition.",
       prix: 39.99,
-      coeurs: 0,
+      coeurs: 3,
       image: "https://images-2.cdn.hhv.de/items/images/generated/1000x1000/01033/1033454/1-while-she-sleeps-so-what-half-red-half-white-vinyl-edition.webp",
       lien: "https://www.hhv.de/en/records/item/while-she-sleeps-so-what-half-red-half-white-vinyl-edition-1033454",
       boutique: "HHV"
@@ -301,7 +354,7 @@
       titre: "The Amity Affliction, House of Cards",
       description: "Album en vinyle coloré.",
       prix: 41.09,
-      coeurs: 0,
+      coeurs: 2,
       image: "https://static.fnac-static.com/multimedia/Images/FR/NR/c4/e2/2f/19915460/1507-1/tsp20260209162601/House-Of-Cards-Vinyle-Colore.jpg",
       lien: "https://www.fnac.com/a22629061/Amity-Affliction-House-Of-Cards-Vinyle-Colore-Vinyle-album",
       boutique: "Fnac"
@@ -310,7 +363,7 @@
       titre: "Erra, Silence Outlives the Earth",
       description: "Album en vinyle.",
       prix: 37.2,
-      coeurs: 0,
+      coeurs: 1,
       image: "https://m.media-amazon.com/images/I/71h2-N0kfUL._SL800_.jpg",
       lien: "https://www.amazon.fr/dp/B0GH4NVXWV",
       boutique: "Amazon.fr"
@@ -319,7 +372,7 @@
       titre: "Sum 41, All Killer No Filler",
       description: "Édition 25e anniversaire, double vinyle gris.",
       prix: 39.99,
-      coeurs: 0,
+      coeurs: 2,
       image: "https://static.fnac-static.com/multimedia/Images/FR/NR/91/5b/38/20470673/1507-1/tsp20260624162119/All-Killer-No-Filler-25th-Anniversary-Vinyle-Gris.jpg",
       lien: "https://www.fnac.com/a23245421/Sum-41-All-Killer-No-Filler-25th-Anniversary-Vinyle-Gris-Vinyle-album",
       boutique: "Fnac"
@@ -328,37 +381,30 @@
       titre: "Sum 41, Diamonds Of The Night, Volume 1",
       description: "Édition limitée Fnac, vinyle blanc translucide à éclaboussures, en précommande pour le 19 mars 2027.",
       prix: 28.99,
-      coeurs: 0,
+      coeurs: 3,
       image: "https://static.fnac-static.com/multimedia/Images/FR/NR/35/c3/42/21152565/1507-1/tsp20261125143242/Diamonds-Of-The-Night-Volume-1-Edition-Limitee-Exclusivite-Fnac-Vinyle-Blanc-Translucide-avec-splatters-noirs-et-rouges.jpg",
       lien: "https://www.fnac.com/a23948784/Sum-41-Diamonds-Of-The-Night-Volume-1-Edition-Limitee-Exclusivite-Fnac-Vinyle-Blanc-Translucide-avec-splatters-noirs-et-rouges-Vinyle-album",
       boutique: "Fnac"
     },
     {
       titre: "Chaussettes en cachemire Autograph",
-      description: "100 % cachemire, modèle court noir, lavable en machine.",
+      description: "100 % cachemire, modèle court noir, lavable en machine. Taille 6-8.",
       prix: 39,
-      coeurs: 0,
+      coeurs: 3,
       image: "https://assets.digitalcontent.marksandspencer.app/image/upload/w_800,q_auto,f_auto/SD_02_T60_5650A_Y0_X_EC_90",
       cadrage: "plein",
       lien: "https://www.marksandspencer.com/ie/pure-cashmere-socks/p/clp60122223?color=BLACK",
       boutique: "Marks & Spencer"
     },
     {
-      titre: "Ceinture Cassandre extra fine Saint Laurent",
-      description: "Cuir lisse noir, modèle extra fin.",
-      prix: 325,
-      coeurs: 0,
-      image: "https://saint-laurent.dam.kering.com/m/587cd69d867c69e8/Large-7884261HZ0W1000_A.jpg",
-      cadrage: "plein",
-      lien: "https://www.ysl.com/fr-fr/pr/cassandre-extra-fine-ceinture-en-cuir-lisse-7884261HZ0W1000.html",
-      boutique: "Saint Laurent"
-    },
-    {
       titre: "Ceinture effet crocodile Lauren Ralph Lauren",
-      description: "Cuir noir à effet peau de crocodile, boucle dorée.",
+      description: "Cuir noir à effet peau de crocodile, boucle dorée. Taille M.",
       prix: 115,
-      coeurs: 0,
+      coeurs: 3,
       image: "https://cdn-images.farfetch-contents.com/40/56/21/05/40562105_98976471_1000.jpg",
+      cadrage: "plein",
+      ancrage: "50% 100%",
+      decalage: "0 -37.5%",
       lien: "https://www.farfetch.com/fr/shopping/women/lauren-ralph-lauren-ceinture-en-cuir-a-effet-peau-de-crocodile-item-40562105.aspx",
       boutique: "Farfetch"
     },
@@ -366,7 +412,7 @@
       titre: "HomePod blanc",
       description: "Enceinte connectée Apple : son haute-fidélité, audio spatial et Siri.",
       prix: 399,
-      coeurs: 0,
+      coeurs: 2,
       image: "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/homepod-select-white-202610?wid=800&hei=800&fmt=jpeg&qlt=90",
       lien: "https://www.apple.com/fr/shop/buy-homepod/homepod/homepod-blanc",
       boutique: "Apple"
@@ -374,8 +420,9 @@
     {
       titre: "Ampoules Philips Hue White & Color Ambiance",
       description: "Pack de 2 ampoules connectées E27, blanc et couleurs, 1100 lumens.",
-      prix: 95.99,
-      coeurs: 0,
+      prix: 76.99,
+      ancienPrix: 95.99,
+      coeurs: 2,
       image: "https://boulanger.scene7.com/is/image/Boulanger/8720169365735_h_f_l_0?wid=800&hei=800",
       lien: "https://www.boulanger.com/ref/1228818",
       boutique: "Boulanger"
@@ -384,7 +431,8 @@
       titre: "Set de 5 couteaux Sabatier Trompette",
       description: "Cinq couteaux de cuisine en inox, gamme Asean.",
       prix: 64.99,
-      coeurs: 0,
+      ancienPrix: 169.1,
+      coeurs: 3,
       image: "https://static.galerieslafayette.com/cdn-cgi/image/width=800,height=800,quality=85,format=auto,fit=pad,background=white/SOURCE/3101bf14d6a04bd38b434edeb3f3d1d4",
       lien: "https://www.galerieslafayette.com/p/asean-set+5+couteaux+de+cuisine-sabatier+trompette/2013170522782/3067",
       boutique: "Galeries Lafayette"
@@ -393,25 +441,18 @@
       titre: "Lot de 3 poêles inox Beka Evolution",
       description: "20, 24 et 28 cm, inox sans revêtement, livrées avec une poignée.",
       prix: 149.9,
-      coeurs: 0,
+      ancienPrix: 206,
+      coeurs: 1,
       image: "https://cdn.cuisinstore.com/image/29035-jpg-800x800",
       lien: "https://www.cuisinstore.com/beka-lot-3-poeles-inox-20-24-et-28-cm-1-poignee-evolution-beka-prd9440.html",
       boutique: "Cuisin'Store"
     },
     {
-      titre: "Tapis d'Orient Azad beige",
-      description: "160 x 230 cm, motifs orientaux de la collection Marrakesh.",
-      prix: 99.9,
-      coeurs: 0,
-      image: "https://media.adeo.com/mkp/3cf9d54d0b5697f9e4f7d3fddcebc458/media.jpg?width=800",
-      lien: "https://www.leroymerlin.fr/produits/tapis-orient-azad-beige-160-x-230-cm-83511836.html",
-      boutique: "Leroy Merlin"
-    },
-    {
       titre: "Moulin à poivre Peugeot Paris vert forêt",
       description: "18 cm, bois laqué, fabriqué en France.",
       prix: 35.5,
-      coeurs: 0,
+      ancienPrix: 44.9,
+      coeurs: 2,
       image: "https://fr.peugeot-saveurs.com/media/catalog/product/4/2/42646.png",
       lien: "https://fr.peugeot-saveurs.com/fr/paris-rama-moulin-a-poivre-manuel-en-bois-laque-vert-foret-18-cm.html",
       boutique: "Peugeot Saveurs"
@@ -420,7 +461,7 @@
       titre: "Bloc range-couteaux Relaxdays",
       description: "Noir mat, intérieur brosse amovible, jusqu'à 8 couteaux.",
       prix: 23.99,
-      coeurs: 0,
+      coeurs: 2,
       image: "https://m.media-amazon.com/images/I/61EvE8jd-zL._AC_SL800_.jpg",
       lien: "https://www.amazon.fr/dp/B082WBLGH1",
       boutique: "Amazon.fr"
@@ -429,7 +470,7 @@
       titre: "Ciseaux Fiskars Classic",
       description: "Universels 21 cm, lames inox, pour droitier, fabriqués en Finlande.",
       prix: 18.99,
-      coeurs: 0,
+      coeurs: 1,
       image: "https://m.media-amazon.com/images/I/51NaM2Vs7xL._AC_SL800_.jpg",
       lien: "https://www.amazon.fr/dp/B0FDQ55ZLZ",
       boutique: "Amazon.fr"
@@ -462,6 +503,8 @@
       img.loading = "lazy";
       img.referrerPolicy = "no-referrer";
       img.addEventListener("error", () => visuel.classList.add("sans-image"));
+      if (p.ancrage) img.style.objectPosition = p.ancrage;
+      if (p.decalage) img.style.translate = p.decalage;
       img.src = p.image;
       visuel.append(img);
     } else {
@@ -485,7 +528,14 @@
       [...coeurs.children].forEach((svg, i) => { if (i < n) svg.classList.add("plein"); });
       envie.append(coeurs);
     }
-    envie.append(el("span", "prix", p.prix != null ? euros.format(p.prix) : ""));
+    const tarif = el("span", "tarif");
+    if (p.ancienPrix) {
+      const ancien = el("s", "ancien-prix", euros.format(p.ancienPrix));
+      ancien.setAttribute("aria-label", "Ancien prix : " + euros.format(p.ancienPrix));
+      tarif.append(ancien);
+    }
+    tarif.append(el("span", "prix", p.prix != null ? euros.format(p.prix) : ""));
+    envie.append(tarif);
 
     const bouton = el("a", "bouton", "Voir sur " + p.boutique);
     bouton.href = p.lien;
@@ -493,6 +543,7 @@
     bouton.rel = "noopener";
 
     contenu.append(texte, envie, bouton);
+    if (p.ancienPrix) article.append(el("span", "promo", "Promo"));
     article.append(visuel, contenu);
     boite.append(article);
     return boite;
